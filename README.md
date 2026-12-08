@@ -51,7 +51,3 @@ The tolerance version depends a lot on the value of `tol` and on the order of th
 ## Requirements
 
 numpy, matplotlib, scikit-learn (only for `classification_report`)
-
-## Reference
-
-Lars Eldén, *Matrix Methods in Data Mining and Pattern Recognition*, SIAM. Chapter on tensor decomposition and face recognition using HOSVD.
