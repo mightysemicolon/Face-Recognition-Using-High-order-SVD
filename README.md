@@ -9,7 +9,9 @@ The tensor operations (unfold, fold, mode-n product) are written by hand in NumP
 Yale Faces, 15 people. Each image is 243 x 320, so 77,760 pixels when flattened.
 
 - Train: 135 images, 9 per person (centerlight, happy, leftlight, normal, rightlight, sad, sleepy, surprised, wink)
-- Test: 30 images, 2 per person (glasses and noglasses). These two conditions are not in the training set at all.
+- Test: 30 images, 2 per person (glasses and noglasses).
+
+Note: 8 of the 30 test images are exact copies of a training image. For subjects 02, 03, 06, 07, 09, 12 and 14 the "noglasses" image is the same file as their "normal" training image, and for subject 08 the "glasses" image is the same as "normal". The results below are given both with and without these 8 images.
 
 The data is in `YALE faces.zip`. Unzip it next to the notebook before running.
 
@@ -33,14 +35,14 @@ I tried two ways of doing step 6:
 
 ## Results
 
-On the 30 test images:
+| Version | All 30 test images | Without the 8 copies (22 images) |
+|---|---|---|
+| With tolerance (0.75) | 24 / 30 (80.00%) | 18 / 22 (81.8%) |
+| Without tolerance (nearest) | 28 / 30 (93.33%) | 20 / 22 (90.9%) |
 
-| Version | Accuracy |
-|---|---|
-| With tolerance (0.75) | 80.00% |
-| Without tolerance (nearest) | 93.33% |
+The notebook prints the results on all 30 images. The numbers without the copies come from checking which test files are identical to training files and leaving them out.
 
-The tolerance version depends a lot on the value of `tol` and on the order of the loop, because it stops at the first match even if a better one comes later. Taking the global minimum fixes that and only 2 of 30 images are misclassified. The notebook also prints precision and recall for each person for both versions.
+The tolerance version depends a lot on the value of `tol` and on the order of the loop, because it stops at the first match even if a better one comes later. It even misclassifies 2 of the 8 copied images. Taking the global minimum fixes that: only 2 of 30 images are misclassified, and none of them is a copy. The notebook also prints precision and recall for each person for both versions.
 
 ## Files
 
@@ -51,8 +53,3 @@ The tolerance version depends a lot on the value of `tol` and on the order of th
 ## Requirements
 
 numpy, matplotlib, scikit-learn (only for `classification_report`)
-
-## Authorship
-
-All code in this repository was written by me, Mahan Keramati, without
-the help of AI tools.
