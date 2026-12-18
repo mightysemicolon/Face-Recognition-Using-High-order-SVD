@@ -51,3 +51,8 @@ The tolerance version depends a lot on the value of `tol` and on the order of th
 ## Requirements
 
 numpy, matplotlib, scikit-learn (only for `classification_report`)
+
+## Authorship
+
+All code in this repository was written by me, Mahan Keramati, without
+the help of AI tools.
